@@ -87,12 +87,8 @@ BuildSettings.Packages.Add(new NuGetPackage(
     tests: PackageTests
     ));
 
-// The Chocolatey package is built, tested and pushed to MyGet in every run except
-// tagged releases. It stays out of releases until the Chocolatey key can publish
-// to the community feed (nunit/nunit-console#1958): Release.yml doesn't pass
-// CHOCO_API_KEY, and CheckRelease would stop a release that included it.
-// IsPublishToChocolateyEnabled is true only for tagged releases on main. Remove
-// this condition, and add CHOCO_API_KEY to Release.yml, to publish it.
+// Like the NuGet package, CI pushes the Chocolatey package to MyGet, and only
+// beta.N and full releases publish it to chocolatey.org.
 var ChocolateyAgentPackage = new ChocolateyPackage(
     "nunit-extension-net80-pluggable-agent",
     source: BuildSettings.ChocolateyDirectory + "net80-pluggable-agent.nuspec",
@@ -113,8 +109,7 @@ var ChocolateyAgentPackage = new ChocolateyPackage(
         BuildSettings.ChocolateyTestDirectory + "nunit-extension-net80-pluggable-agent." + BuildSettings.PackageVersion + "/tools/agent/nunit-agent-net80.dll"),
     tests: PackageTests);
 
-if (!BuildSettings.IsPublishToChocolateyEnabled)
-    BuildSettings.Packages.Add(ChocolateyAgentPackage);
+BuildSettings.Packages.Add(ChocolateyAgentPackage);
 
 //////////////////////////////////////////////////////////////////////
 // EXECUTION
