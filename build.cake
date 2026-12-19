@@ -1,5 +1,5 @@
 // Load the recipe
-#load nuget:?package=NUnit.Cake.Recipe&version=2.0.0-beta.6
+#load nuget:?package=NUnit.Cake.Recipe&version=2.0.0-beta.6.5
 // Comment out above line and uncomment below for local tests of recipe changes
 //#load ../NUnit.Cake.Recipe/recipe/*.cake
 
@@ -106,7 +106,7 @@ var ChocolateyAgentPackage = new ChocolateyPackage(
             "nunit-agent-launcher-net80.dll", "nunit.engine.api.dll")
     },
     testRunner: new AgentRunner(
-        BuildSettings.ChocolateyTestDirectory + "nunit-extension-net80-pluggable-agent." + BuildSettings.PackageVersion + "/tools/agent/nunit-agent-net80.dll"),
+        BuildSettings.ChocolateyTestDirectory + "nunit-extension-net80-pluggable-agent." + BuildSettings.ChocolateyPackageVersion + "/tools/agent/nunit-agent-net80.dll"),
     tests: PackageTests);
 
 BuildSettings.Packages.Add(ChocolateyAgentPackage);
