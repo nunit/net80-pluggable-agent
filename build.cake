@@ -74,13 +74,13 @@ BuildSettings.Packages.Add(new NuGetPackage(
     {
         HasFiles("LICENSE.txt", "README.md", "nunit_256.png"),
         HasDirectory("tools/agent").WithFiles(
-            "nunit-agent-net80.dll", "nunit.engine.api.dll", "nunit.common.dll",
+            "nunit-agent-net80.addins", "nunit-agent-net80.dll", "nunit.engine.api.dll", "nunit.common.dll",
             "nunit.extensibility.api.dll", "nunit.extensibility.dll", "nunit.agent.core.dll",
             "TestCentric.Metadata.dll", "Microsoft.Extensions.DependencyModel.dll"),
         HasDirectory("tools/net462").WithFiles(
-            "nunit-agent-launcher-net80.dll", "nunit.engine.api.dll"),
+            "nunit-agent-launcher-net80.addins", "nunit-agent-launcher-net80.dll", "nunit.engine.api.dll"),
         HasDirectory("tools/net10.0").WithFiles(
-            "nunit-agent-launcher-net80.dll", "nunit.engine.api.dll")
+            "nunit-agent-launcher-net80.addins", "nunit-agent-launcher-net80.dll", "nunit.engine.api.dll")
     },
     testRunner: new AgentRunner(
         BuildSettings.NuGetTestDirectory + "NUnit.Extension.Net80PluggableAgent." + BuildSettings.PackageVersion + "/tools/agent/nunit-agent-net80.dll"),
@@ -97,13 +97,13 @@ var ChocolateyAgentPackage = new ChocolateyPackage(
         HasDirectory("tools").WithFiles(
             "LICENSE.txt", "README.md", "nunit_256.png", "VERIFICATION.txt"),
         HasDirectory("tools/agent").WithFiles(
-            "nunit-agent-net80.dll", "nunit.engine.api.dll", "nunit.common.dll",
+            "nunit-agent-net80.addins", "nunit-agent-net80.dll", "nunit.engine.api.dll", "nunit.common.dll",
             "nunit.extensibility.api.dll", "nunit.extensibility.dll", "nunit.agent.core.dll",
             "TestCentric.Metadata.dll", "Microsoft.Extensions.DependencyModel.dll"),
         HasDirectory("tools/net462").WithFiles(
-            "nunit-agent-launcher-net80.dll", "nunit.engine.api.dll"),
+            "nunit-agent-launcher-net80.addins", "nunit-agent-launcher-net80.dll", "nunit.engine.api.dll"),
         HasDirectory("tools/net10.0").WithFiles(
-            "nunit-agent-launcher-net80.dll", "nunit.engine.api.dll")
+            "nunit-agent-launcher-net80.addins", "nunit-agent-launcher-net80.dll", "nunit.engine.api.dll")
     },
     testRunner: new AgentRunner(
         BuildSettings.ChocolateyTestDirectory + "nunit-extension-net80-pluggable-agent." + BuildSettings.ChocolateyPackageVersion + "/tools/agent/nunit-agent-net80.dll"),
