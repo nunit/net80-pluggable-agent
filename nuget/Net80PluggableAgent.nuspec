@@ -14,6 +14,7 @@
     <repository type="git" url="https://github.com/nunit/net80-pluggable-agent"/>
     <iconUrl>https://cdn.rawgit.com/nunit/resources/master/images/icon/nunit_256.png</iconUrl>
     <icon>nunit_256.png</icon>
+    <readme>README.md</readme>
     <language>en-US</language>
     <tags>nunit extension pluggable agent net80</tags>
     <summary>NUnit Engine extension for running tests under .NET 8.0.</summary>
